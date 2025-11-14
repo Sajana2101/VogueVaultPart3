@@ -1,0 +1,56 @@
+﻿@model VogueVaultSharedLibrary.Models.ProductEntity
+
+
+
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+
+<h2 style="font-family: 'Didot', serif; font-size: 2rem; letter-spacing: 2px; font-weight: 400;" class="text-center mb-4">
+    Create
+</h2>
+<h4>Product</h4>
+@if (TempData["Debug"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Debug"]
+    </div>
+}
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Price" class="control-label"></label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            
+           
+            <div class="form-group">
+                <label>Product Image</label>
+                <input type="file" name="imageFile" class="form-control" />
+            </div>
+
+           
+
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

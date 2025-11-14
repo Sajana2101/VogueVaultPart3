@@ -1,0 +1,62 @@
+﻿@model VogueVaultSharedLibrary.Models.OrderEntity
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h2 style="font-family: 'Didot', serif; font-size: 2rem; letter-spacing: 2px; font-weight: 400;" class="text-center mb-4">
+    Edit
+</h2>
+
+<h4>Order</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="RowKey" />
+
+            <div class="form-group">
+                <label asp-for="CustomerId"></label>
+                <select asp-for="CustomerId" asp-items="ViewBag.CustomerList" class="form-control">
+                    <option value="">-- Select Customer --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ProductId"></label>
+                <select asp-for="ProductId" asp-items="ViewBag.ProductList" class="form-control">
+                    <option value="">-- Select Product --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Status"></label>
+                <select asp-for="Status" class="form-control">
+                    @{
+                        var statuses = new List<string> { "Pending", "Processing", "Shipped", "Completed", "Cancelled" };
+                    }
+                    @foreach (var s in statuses)
+                    {
+                        if (Model.Status == s)
+                        {
+                            <option value="@s" selected="selected">@s</option>
+                        }
+                        else
+                        {
+                            <option value="@s">@s</option>
+                        }
+                    }
+                </select>
+            </div>
+
+
+            <div class="form-group mt-2">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

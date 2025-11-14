@@ -1,0 +1,68 @@
+﻿@model VogueVaultSharedLibrary.Models.ProductEntity
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h2 style="font-family: 'Didot', serif; font-size: 2rem; letter-spacing: 2px; font-weight: 400;" class="text-center mb-4">
+    Details
+</h2>
+
+<div>
+    <h4>Product</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Name)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Price)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Price)</dd>
+    </dl>
+</div>
+
+@if (User.IsInRole("Customer"))
+{
+    <button type="button" class="btn btn-outline-dark add-to-cart"
+            data-id="@Model.RowKey"
+            data-name="@Model.Name"
+            data-price="@Model.Price"
+            data-image="@Model.ImageBlobUrl"
+            title="Add to Cart">
+        <i class="bi bi-cart"></i> Add to Cart
+    </button>
+}
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".add-to-cart").click(function () {
+                var button = $(this);
+
+                $.ajax({
+                    url: '/Cart/AddToCart',
+                    type: 'POST',
+                    data: {
+                        productId: button.data('id'),
+                        productName: button.data('name'),
+                        price: button.data('price'),
+                        imageUrl: button.data('image')
+                    },
+                    success: function () {
+                        button.addClass("btn-success").removeClass("btn-outline-dark");
+                        setTimeout(function () {
+                            button.removeClass("btn-success").addClass("btn-outline-dark");
+                        }, 800);
+                    },
+                    error: function () {
+                        alert("Could not add to cart. Please try again.");
+                    }
+                });
+            });
+        });
+    </script>
+}

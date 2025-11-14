@@ -1,0 +1,107 @@
+﻿@model List<VogueVaultPOE.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Your Cart";
+}
+
+<section class="container mt-5">
+    <h2 class="mb-4 text-center" style="font-family: 'Didot', serif; font-size: 2rem; letter-spacing: 2px; font-weight: 400;">
+        🛒 Your Shopping Cart
+    </h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5">
+            <p class="fs-5">Your cart is empty.</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-dark btn-lg">Continue Shopping</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive shadow-sm rounded">
+            <table class="table align-middle table-hover mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th style="width:120px;">Image</th>
+                        <th>Product</th>
+                        <th style="width:120px;">Price</th>
+                        <th style="width:100px;">Quantity</th>
+                        <th style="width:120px;">Total</th>
+                        <th style="width:120px;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@item.ImageUrl" alt="@item.ProductName" class="img-fluid rounded" style="height:80px; object-fit:cover;" />
+                            </td>
+                            <td class="fw-semibold">@item.ProductName</td>
+                            <td>@item.Price.ToString("C")</td>
+                            <td>@item.Quantity</td>
+                            <td class="fw-bold">@((item.Price * item.Quantity).ToString("C"))</td>
+                            <td>
+                                <form asp-controller="Cart" asp-action="Remove" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@item.ProductId" />
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Remove
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 gap-3">
+            <form asp-controller="Cart" asp-action="Clear" method="post">
+                <button type="submit" class="btn btn-outline-danger btn-lg">
+                    <i class="bi bi-x-circle"></i> Clear Cart
+                </button>
+            </form>
+
+            <div class="fs-5 fw-bold">
+                Total: <span class="text-success">@Model.Sum(i => i.Price * i.Quantity).ToString("C")</span>
+            </div>
+
+            <form asp-controller="Cart" asp-action="Checkout" method="post">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="bi bi-bag-check"></i> Place Order
+                </button>
+            </form>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".add-to-cart").click(function () {
+                const button = $(this);
+
+                $.ajax({
+                    url: '/Cart/AddToCart',
+                    type: 'POST',
+                    data: {
+                        productId: button.data('id'),
+                        productName: button.data('name'),
+                        price: button.data('price'),
+                        imageUrl: button.data('image')
+                    },
+                    success: function () {
+                        button.addClass("btn-success").removeClass("btn-outline-dark");
+                        setTimeout(() => {
+                            button.removeClass("btn-success").addClass("btn-outline-dark");
+                        }, 800);
+                    },
+                    error: function () {
+                        alert("Could not add to cart. Please try again.");
+                    }
+                });
+            });
+        });
+    </script>
+}
